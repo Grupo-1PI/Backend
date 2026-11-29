@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import sptech.school.backend.dto.DashboardDto.AgendamentoDiasSemanaDto;
 import sptech.school.backend.dto.DashboardDto.ServicoDadosDto;
 import sptech.school.backend.repository.AgendamentoRepository;
+import org.springframework.cache.annotation.Cacheable;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -65,6 +66,11 @@ public class DashboardService {
         return agendamentoRepository.findByClienteAtivosNoPeriodo(inicio.atStartOfDay(), fim.atTime(23, 59, 59));
     }
 
+    @Cacheable(
+            cacheNames = "dashboardClientesNovos",
+            key = "#p0.toString()",
+            cacheManager = "dashboardCacheManager"
+    )
     public Integer clientesNovos(LocalDate inicio) {
         return agendamentoRepository.findByClientesNovosPeriodo(inicio.atStartOfDay());
     }
