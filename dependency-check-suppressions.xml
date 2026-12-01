@@ -64,4 +64,12 @@
         <cve>CVE-2026-65898</cve>
     </suppress>
 
+    <suppress until="2027-01-31Z">
+        <notes>DOMPurify 3.4.13 bundlado no swagger-ui (springdoc), fora do nosso controle direto; revisar quando houver release do springdoc/swagger-ui com correção</notes>
+        <packageUrl regex="true">^pkg:javascript/DOMPurify@.*$</packageUrl>
+        <cve>CVE-2026-65898</cve>
+        <cve>CVE-2026-116803</cve>
+        <cve>CVE-2026-116804</cve>
+    </suppress>
+
 </suppressions>
