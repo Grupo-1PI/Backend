@@ -163,7 +163,7 @@
 				<configuration>
 					<failBuildOnCVSS>7</failBuildOnCVSS>
 					<!-- API key do NVD via variável de ambiente no CI -->
-					<nvdApiKey>{env.NVD_KEY}</nvdApiKey>
+					<nvdApiKey>${env.NVD_KEY}</nvdApiKey>
 					<suppressionFile>dependency-check-suppressions.xml</suppressionFile>
 					<formats>
 						<format>HTML</format>
