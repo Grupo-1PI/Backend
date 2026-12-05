@@ -65,7 +65,7 @@ jobs:
       - name: Build e Push da Imagem
         uses: docker/build-push-action@v6
         with:
-          context: Backend/
+          context: .
           push: true
           tags: |
             ${{ steps.image.outputs.image }}:latest
