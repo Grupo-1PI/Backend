@@ -31,6 +31,8 @@ jobs:
           restore-keys: dependency-check-data-v2-
 
       - name: Build and run tests
+        env:
+          NVD_KEY: ${{ secrets.NVD_KEY }}
         run: mvn clean verify
 
       - name: Upload dependency graph
