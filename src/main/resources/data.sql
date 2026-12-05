@@ -35,7 +35,9 @@ INSERT INTO permissoes (id, nome, descricao) VALUES
 -- CRUD_CLIENTE: ClienteController (acesso exclusivo para staff)
 (4,  'CRUD_CLIENTE',              'Listar e consultar clientes'),
 -- CRUD_DASHBOARD: DashboardController (acesso exclusivo para staff)
-(5,  'CRUD_DASHBOARD',            'Acessar metricas e dashboards');
+(5,  'CRUD_DASHBOARD',            'Acessar metricas e dashboards'),
+-- GERENCIAR_BACKUP: BackupController (execucao de backups e limpeza, exclusivo do Admin)
+(6,  'GERENCIAR_BACKUP',          'Executar backups do banco e limpeza de agendamentos antigos');
 
 
 -- ─────────────────────────────────────────
@@ -47,7 +49,8 @@ INSERT INTO permissoes_cargo (fkPermissoes, fkCargo) VALUES
 (2, 1),  -- CRUD_AGENDAMENTO
 (3, 1),  -- REALIZAR_ATENDIMENTO
 (4, 1),  -- CRUD_CLIENTE
-(5, 1);  -- CRUD_DASHBOARD
+(5, 1),  -- CRUD_DASHBOARD
+(6, 1);  -- GERENCIAR_BACKUP
 
 -- Recepcionista: agendamentos, clientes, dashboard
 INSERT INTO permissoes_cargo (fkPermissoes, fkCargo) VALUES
